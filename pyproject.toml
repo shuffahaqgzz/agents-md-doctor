@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agents-md-doctor"
+version = "0.1.0"
+description = "AGENTS.md readiness analyzer for AI coding agent instructions."
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "Gilang" }
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = []
+
+[project.scripts]
+agents-md-doctor = "agents_md_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
