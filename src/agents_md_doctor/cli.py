@@ -32,6 +32,15 @@ def build_parser() -> argparse.ArgumentParser:
         default="text",
         help="Output format. Defaults to text.",
     )
+    scan.add_argument(
+        "--output",
+        help="Write the report to this file instead of stdout.",
+    )
+    scan.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit non-zero when any finding remains, even with a strong score.",
+    )
     scan.set_defaults(handler=_handle_scan)
 
     return parser
@@ -55,12 +64,19 @@ def main(argv: Sequence[str] | None = None) -> int:
 def _handle_scan(args: argparse.Namespace) -> int:
     report = analyze_repository(Path(args.path))
     if args.format == "json":
-        sys.stdout.write(render_json(report))
+        output = render_json(report)
     else:
-        sys.stdout.write(render_text(report))
+        output = render_text(report)
+
+    if args.output:
+        Path(args.output).write_text(output, encoding="utf-8")
+    else:
+        sys.stdout.write(output)
 
     if report.grade == "missing":
         return 2
+    if args.strict and report.findings:
+        return 1
     if report.score < 85:
         return 1
     return 0
